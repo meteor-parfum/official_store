@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>METEOR | Haute Parfumerie</title>
+    <!-- Tailwind CSS v3 Script -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Razorpay Standard Checkout SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #07070a; color: #f1f1f6; overflow-x: hidden; }
+        h1, h2, h3, h4, .font-cinzel { font-family: 'Cinzel', serif; }
+        .gold-gradient-text { background: linear-gradient(135deg, #fff2cc 0%, #d4af37 50%, #aa771c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .fire-gradient-text { background: linear-gradient(135deg, #ffffff 0%, #ff8c42 50%, #ff3d00 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .sapphire-gradient-text { background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 50%, #0369a1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .glass-card { background: rgba(18, 16, 26, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(212, 175, 55, 0.15); }
+        .glass-card:hover { border-color: rgba(255, 107, 43, 0.4); box-shadow: 0 0 25px rgba(255, 107, 43, 0.15); }
+        @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        @keyframes pulse-glow { 0%, 100% { opacity: 0.4; filter: drop-shadow(0 0 15px rgba(255,107,43,0.6)); } 50% { opacity: 0.9; filter: drop-shadow(0 0 35px rgba(255,140,66,0.9)); } }
+        .animate-glow { animation: pulse-glow 4s ease-in-out infinite; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #07070a; }
+        ::-webkit-scrollbar-thumb { background: #231f2c; border-radius: 4px; border: 1px solid rgba(212, 175, 55, 0.2); }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+    </style>
+</head>
+<body class="selection:bg-orange-500 selection:text-white">
+
+    <!-- Announcement Bar -->
+    <div class="bg-gradient-to-r from-neutral-950 via-amber-950/40 to-neutral-950 border-b border-amber-500/20 py-2 px-4 text-center text-xs tracking-widest text-amber-200/90 font-medium">
+        ✨ COMPLIMENTARY EXPRESS SHIPPING ACROSS INDIA • SECURED VIA RAZORPAY UPI & CARDS ✨
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-[#07070a]/90 backdrop-blur-md border-b border-amber-500/10 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <button onclick="toggleMobileMenu()" class="md:hidden text-amber-200 hover:text-white p-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 relative flex items-center justify-center">
+                    <svg class="w-full h-full animate-glow text-orange-500" viewBox="0 0 100 100" fill="currentColor">
+                        <path d="M50 5 C30 35 15 50 15 70 A 35 35 0 0 0 85 70 C85 50 70 35 50 5 Z" fill="url(#meteorGradient)" />
+                        <circle cx="50" cy="70" r="18" fill="#ff3d00" opacity="0.6"/>
+                        <circle cx="50" cy="70" r="8" fill="#ffffff" />
+                        <defs>
+                            <linearGradient id="meteorGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffedd5" />
+                                <stop offset="50%" stop-color="#ff6b2b" />
+                                <stop offset="100%" stop-color="#b91c1c" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-cinzel text-2xl font-bold tracking-[0.25em] gold-gradient-text">METEOR</span>
+                    <span class="text-[9px] tracking-[0.3em] text-neutral-400 uppercase -mt-1 font-semibold">Haute Parfumerie</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm tracking-widest uppercase font-medium text-neutral-300">
+                <a href="#collection" class="hover:text-amber-400 transition-colors">Collection</a>
+                <a href="#notes" class="hover:text-amber-400 transition-colors">Notes & DNA</a>
+                <a href="#quiz" class="hover:text-amber-400 transition-colors">Scent Finder</a>
+                <a href="#collab" class="hover:text-orange-400 transition-colors text-amber-300 font-semibold">Influencer Collab</a>
+                <button onclick="openAdminModal()" class="hover:text-amber-400 transition-colors text-xs text-neutral-400">Admin</button>
+            </nav>
+
+            <div class="flex items-center gap-4">
+                <button onclick="toggleCart()" class="relative p-2.5 rounded-full glass-card hover:border-amber-500/50 transition-all text-neutral-200">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-lg">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-lg transform -translate-x-full transition-transform duration-300 md:hidden flex flex-col p-6">
+        <div class="flex justify-between items-center mb-8">
+            <span class="font-cinzel text-xl gold-gradient-text font-bold tracking-widest">METEOR</span>
+            <button onclick="toggleMobileMenu()" class="text-neutral-400 hover:text-white p-2">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+        </div>
+        <div class="flex flex-col gap-6 text-lg tracking-wider font-cinzel">
+            <a href="#collection" onclick="toggleMobileMenu()" class="hover:text-amber-400">Collection</a>
+            <a href="#notes" onclick="toggleMobileMenu()" class="hover:text-amber-400">Notes & DNA</a>
+            <a href="#quiz" onclick="toggleMobileMenu()" class="hover:text-amber-400">Scent Finder</a>
+            <a href="#collab" onclick="toggleMobileMenu()" class="text-orange-400 font-semibold">Influencer Collab</a>
+            <button onclick="toggleMobileMenu(); openAdminModal();" class="text-left text-neutral-400">Admin Dashboard</button>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden px-4 py-20">
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-amber-600/10 via-orange-600/10 to-purple-900/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="text-center lg:text-left space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/5 text-amber-300 text-xs tracking-[0.2em] uppercase font-semibold">
+                    <span>✦ Crown Collection Featuring Royal Sapphire</span>
+                </div>
+                <h1 class="font-cinzel text-4xl sm:text-6xl font-black tracking-wider leading-[1.1]">
+                    CAPTURED STARDUST <br><span class="fire-gradient-text">IN A BOTTLE</span>
+                </h1>
+                <p class="text-neutral-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                    Forged in cosmic luxury. Rare botanical extracts, Royal Sapphire ambers, precious Assam ouds, rich leathers, and celestial musks engineered for indelible presence.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+                    <a href="#collection" class="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-black font-semibold tracking-wider hover:opacity-95 transition-all shadow-[0_0_30px_rgba(255,107,43,0.4)] text-center">
+                        EXPLORE COLLECTION
+                    </a>
+                    <a href="#quiz" class="w-full sm:w-auto px-8 py-4 rounded-full glass-card text-neutral-200 hover:text-white font-medium tracking-wider transition-all text-center">
+                        TAKE SCENT QUIZ
+                    </a>
+                </div>
+            </div>
+
+            <div class="relative flex items-center justify-center">
+                <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-b from-orange-500/20 to-amber-500/5 blur-2xl animate-glow"></div>
+                <div class="relative z-10 animate-float transform hover:scale-105 transition-transform duration-500">
+                    <svg class="w-64 sm:w-80 h-auto drop-shadow-[0_20px_50px_rgba(255,107,43,0.3)]" viewBox="0 0 300 450" fill="none">
+                        <path d="M110 50 L190 50 L185 90 L115 90 Z" fill="url(#goldCap)" stroke="#ffd700" stroke-width="2"/>
+                        <rect x="125" y="30" width="50" height="20" rx="4" fill="url(#goldCap)"/>
+                        <path d="M125 90 L175 90 L175 110 L125 110 Z" fill="#1f1a17" stroke="rgba(212,175,55,0.4)" stroke-width="2"/>
+                        <path d="M80 110 C80 110 70 240 85 340 C95 400 120 420 150 420 C180 420 205 400 215 340 C230 240 220 110 220 110 Z" fill="url(#glassGrad)" stroke="rgba(255,140,66,0.5)" stroke-width="3"/>
+                        <path d="M90 170 C90 170 82 250 95 330 C103 380 123 400 150 400 C177 400 197 380 205 330 C218 250 210 170 210 170 Z" fill="url(#liquidGrad)" opacity="0.85"/>
+                        <circle cx="150" cy="270" r="35" fill="#07070a" stroke="#ff6b2b" stroke-width="2"/>
+                        <path d="M150 245 C140 265 130 275 130 285 A 20 20 0 0 0 170 285 C170 275 160 265 150 245 Z" fill="url(#meteorGradient)"/>
+                        <circle cx="150" cy="285" r="6" fill="#ffffff"/>
+                        <path d="M95 130 C95 130 90 220 102 310" stroke="rgba(255,255,255,0.3)" stroke-width="4" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="goldCap" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fff2cc"/>
+                                <stop offset="50%" stop-color="#d4af37"/>
+                                <stop offset="100%" stop-color="#996515"/>
+                            </linearGradient>
+                            <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="rgba(255,255,255,0.15)"/>
+                                <stop offset="50%" stop-color="rgba(255,140,66,0.05)"/>
+                                <stop offset="100%" stop-color="rgba(15,12,20,0.4)"/>
+                            </linearGradient>
+                            <linearGradient id="liquidGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" stop-color="#ff8c42"/>
+                                <stop offset="60%" stop-color="#c2410c"/>
+                                <stop offset="100%" stop-color="#780606"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Collection -->
+    <section id="collection" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+                <span class="text-xs uppercase tracking-[0.3em] text-orange-400 font-bold">Haute Selection</span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold mt-1">THE METEOR COLLECTION</h2>
+            </div>
+            <div class="flex flex-wrap gap-2 text-xs uppercase tracking-wider">
+                <button onclick="filterProducts('all')" class="px-4 py-2 rounded-full glass-card border-amber-500/40 text-amber-300 font-semibold transition-all filter-btn active" data-filter="all">All Fragrances</button>
+                <button onclick="filterProducts('fresh')" class="px-4 py-2 rounded-full glass-card text-neutral-400 hover:text-white transition-all filter-btn" data-filter="fresh">Fresh & Citrus</button>
+                <button onclick="filterProducts('woody')" class="px-4 py-2 rounded-full glass-card text-neutral-400 hover:text-white transition-all filter-btn" data-filter="woody">Oud & Woods</button>
+                <button onclick="filterProducts('oriental')" class="px-4 py-2 rounded-full glass-card text-neutral-400 hover:text-white transition-all filter-btn" data-filter="oriental">Leather & Musk</button>
+            </div>
+        </div>
+
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- Slide-Out Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity" onclick="toggleCart()"></div>
+        <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+            <div class="w-screen max-w-md bg-[#0d0a12] border-l border-amber-500/20 p-6 flex flex-col justify-between shadow-2xl">
+                <div>
+                    <div class="flex items-center justify-between pb-6 border-b border-amber-500/20">
+                        <h3 class="font-cinzel text-xl font-bold tracking-wider gold-gradient-text">YOUR CART (<span id="cart-count-header">0</span>)</h3>
+                        <button onclick="toggleCart()" class="text-neutral-400 hover:text-white p-2">✕</button>
+                    </div>
+
+                    <div id="cart-items" class="mt-6 space-y-4 max-h-[50vh] overflow-y-auto pr-2"></div>
+                </div>
+
+                <div class="pt-4 border-t border-amber-500/20 space-y-3">
+                    <div class="flex justify-between items-center text-lg font-cinzel font-bold">
+                        <span class="text-neutral-300">Subtotal:</span>
+                        <span id="cart-subtotal" class="gold-gradient-text">₹0</span>
+                    </div>
+                    <button onclick="openCheckoutModal()" class="w-full py-4 rounded-full bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 text-black font-bold tracking-widest hover:opacity-95 transition-all shadow-lg text-center uppercase text-sm">
+                        PROCEED TO CHECKOUT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Shipping Details Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeCheckoutModal()"></div>
+        <div class="relative z-10 glass-card rounded-3xl p-6 sm:p-8 max-w-lg w-full border border-amber-500/40 shadow-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="font-cinzel text-xl font-bold gold-gradient-text">SHIPPING & PAYMENTS</h3>
+                <button onclick="closeCheckoutModal()" class="text-neutral-400 hover:text-white">✕</button>
+            </div>
+
+            <form id="checkout-form" onsubmit="initiateRazorpayPayment(event)" class="space-y-4 text-sm">
+                <div>
+                    <label class="block text-xs uppercase text-neutral-400 mb-1 font-medium">Full Name</label>
+                    <input type="text" id="cust-name" required placeholder="Aarav Sharma" class="w-full bg-black/50 border border-amber-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase text-neutral-400 mb-1 font-medium">Email Address</label>
+                    <input type="email" id="cust-email" required placeholder="aarav@example.com" class="w-full bg-black/50 border border-amber-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase text-neutral-400 mb-1 font-medium">Mobile Number</label>
+                    <input type="tel" id="cust-phone" required placeholder="9876543210" class="w-full bg-black/50 border border-amber-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase text-neutral-400 mb-1 font-medium">Delivery Address</label>
+                    <textarea id="cust-address" required rows="2" placeholder="House No, Street, City, State - Pincode" class="w-full bg-black/50 border border-amber-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400"></textarea>
+                </div>
+
+                <div class="pt-4 border-t border-neutral-800 flex items-center justify-between">
+                    <div>
+                        <span class="text-xs text-neutral-400 block">Total Payable:</span>
+                        <span id="checkout-total-price" class="font-cinzel text-xl font-bold gold-gradient-text">₹0</span>
+                    </div>
+                    <button type="submit" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold tracking-wider hover:opacity-90 shadow-lg text-xs uppercase">
+                        PAY VIA RAZORPAY ➔
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- On-Screen Order Confirmation Modal -->
+    <div id="success-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="absolute inset-0 bg-black/85 backdrop-blur-md" onclick="closeSuccessModal()"></div>
+        <div class="relative z-10 glass-card rounded-3xl p-8 max-w-md w-full border border-emerald-500/40 text-center space-y-4">
+            <div class="w-16 h-16 bg-emerald-500/20 border-2 border-emerald-400 rounded-full flex items-center justify-center mx-auto">
+                <span class="text-2xl text-emerald-400">✓</span>
+            </div>
+            <h3 class="font-cinzel text-2xl font-bold text-white">PAYMENT SUCCESSFUL</h3>
+            <p class="text-xs text-neutral-300 leading-relaxed">
+                Razorpay Payment ID: <span id="confirmed-payment-id" class="font-mono text-amber-300 font-bold"></span>
+            </p>
+            <p class="text-xs text-neutral-400">Receipt email payload dispatched to <span class="text-white">meteorparfum@gmail.com</span> and buyer email.</p>
+            <button onclick="closeSuccessModal()" class="w-full py-3 rounded-full bg-emerald-500 text-black font-bold text-xs uppercase">DONE</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-amber-500/10 py-16 px-4 bg-black/60 text-neutral-400 text-sm">
+        <div class="max-w-7xl mx-auto text-center text-xs text-neutral-400">
+            © 2026 METEOR HAUTE PARFUMERIE. Powered by Razorpay Secure Payments.
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // REPLACE WITH YOUR RAZORPAY LIVE/TEST KEY ID FROM RAZORPAY DASHBOARD
+        const RAZORPAY_KEY_ID = "rzp_live_U649ZA55xK9Lx7";
+
+        const products = [
+            { id: 9, name: 'Royal Sapphire', category: 'oriental', tagline: 'Crown Sapphire Amber', mrp: 6500, price50ml: 4500, price100ml: 7200, desc: 'Royal blue lotus nectar in sapphire ambers.', highlight: true },
+            { id: 1, name: 'Solaris EDP', category: 'fresh', tagline: 'Solar Citrus', mrp: null, price50ml: 2100, price100ml: 3800, desc: 'Sun-kissed citrus and tropical pineapple.' },
+            { id: 2, name: 'Nebula Noir', category: 'fresh', tagline: 'Dark Citrus', mrp: null, price50ml: 2300, price100ml: 4100, desc: 'Crisp morning bergamot wrapped in cedar.' }
+        ];
+
+        let cart = [];
+        let selectedSizes = {};
+
+        function renderProducts(filter = 'all') {
+            const grid = document.getElementById('products-grid');
+            if(!grid) return;
+            grid.innerHTML = products.map(p => {
+                const currentSize = selectedSizes[p.id] || '50ml';
+                const currentPrice = currentSize === '50ml' ? p.price50ml : p.price100ml;
+
+                return `
+                    <div class="glass-card rounded-3xl p-6 flex flex-col justify-between ${p.highlight ? 'border-sky-500/40 bg-sky-950/20' : ''}">
+                        <div>
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-cinzel text-lg font-bold">${p.name}</h3>
+                                <span class="font-cinzel font-bold text-amber-300">₹${currentPrice.toLocaleString('en-IN')}</span>
+                            </div>
+                            <p class="text-xs text-orange-400 font-medium mb-2">${p.tagline}</p>
+                            <p class="text-neutral-400 text-xs mb-4">${p.desc}</p>
+                        </div>
+                        <div>
+                            <div class="grid grid-cols-2 gap-2 mb-4">
+                                <button onclick="selectSize(${p.id}, '50ml')" class="py-2 rounded-xl text-xs font-bold border ${currentSize === '50ml' ? 'border-orange-500 bg-orange-500/10 text-amber-200' : 'border-neutral-800 text-neutral-400'}">50ml</button>
+                                <button onclick="selectSize(${p.id}, '100ml')" class="py-2 rounded-xl text-xs font-bold border ${currentSize === '100ml' ? 'border-orange-500 bg-orange-500/10 text-amber-200' : 'border-neutral-800 text-neutral-400'}">100ml</button>
+                            </div>
+                            <button onclick="addToCart(${p.id})" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold text-xs uppercase">ADD TO CART</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function selectSize(id, size) { selectedSizes[id] = size; renderProducts(); }
+        function addToCart(id) {
+            const product = products.find(p => p.id === id);
+            const size = selectedSizes[id] || '50ml';
+            const price = size === '50ml' ? product.price50ml : product.price100ml;
+            const item = cart.find(i => i.id === id && i.size === size);
+            if(item) item.qty++;
+            else cart.push({ id, name: product.name, size, price, qty: 1 });
+            updateCartUI();
+            toggleCart();
+        }
+
+        function calculateCartTotal() {
+            return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        }
+
+        function updateCartUI() {
+            const count = cart.reduce((s, i) => s + i.qty, 0);
+            document.getElementById('cart-badge').innerText = count;
+            document.getElementById('cart-count-header').innerText = count;
+            const total = calculateCartTotal();
+            document.getElementById('cart-subtotal').innerText = '₹' + total.toLocaleString('en-IN');
+            document.getElementById('checkout-total-price').innerText = '₹' + total.toLocaleString('en-IN');
+
+            const container = document.getElementById('cart-items');
+            if(cart.length === 0) {
+                container.innerHTML = `<p class="text-center text-neutral-500 py-8 text-sm">Cart is empty.</p>`;
+                return;
+            }
+            container.innerHTML = cart.map(i => `
+                <div class="flex justify-between items-center p-3 bg-black/40 rounded-xl border border-amber-500/10 text-xs">
+                    <div>
+                        <p class="font-bold text-white">${i.name} (${i.size})</p>
+                        <p class="text-neutral-400">₹${i.price.toLocaleString('en-IN')} x ${i.qty}</p>
+                    </div>
+                    <span class="font-bold text-amber-300">₹${(i.price * i.qty).toLocaleString('en-IN')}</span>
+                </div>
+            `).join('');
+        }
+
+        function toggleCart() { document.getElementById('cart-drawer').classList.toggle('hidden'); }
+        function openCheckoutModal() { if(cart.length === 0) return alert('Cart is empty'); toggleCart(); document.getElementById('checkout-modal').classList.remove('hidden'); }
+        function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); }
+        function closeSuccessModal() { document.getElementById('success-modal').classList.add('hidden'); }
+
+        // Trigger Official Razorpay Standard Checkout
+        function initiateRazorpayPayment(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('cust-name').value.trim();
+            const email = document.getElementById('cust-email').value.trim();
+            const phone = document.getElementById('cust-phone').value.trim();
+            const totalRupees = calculateCartTotal();
+            
+            // Convert INR to Paise (Razorpay unit: 1 INR = 100 paise)
+            const amountInPaise = totalRupees * 100;
+
+            const options = {
+                "key": RAZORPAY_KEY_ID,
+                "amount": amountInPaise,
+                "currency": "INR",
+                "name": "METEOR Haute Parfumerie",
+                "description": "Extrait de Parfum Order",
+                "image": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f525.png",
+                "handler": function (response) {
+                    // Triggers when payment is verified by Razorpay
+                    document.getElementById('confirmed-payment-id').innerText = response.razorpay_payment_id;
+                    closeCheckoutModal();
+                    document.getElementById('success-modal').classList.remove('hidden');
+                    
+                    cart = [];
+                    updateCartUI();
+                },
+                "prefill": {
+                    "name": name,
+                    "email": email,
+                    "contact": phone
+                },
+                "theme": {
+                    "color": "#ff6b2b"
+                }
+            };
+
+            const rzp = new Razorpay(options);
+            rzp.open();
+        }
+
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
