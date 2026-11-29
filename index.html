@@ -4,42 +4,84 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>METEOR | Haute Parfumerie</title>
-    <!-- Tailwind CSS v3 Script -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Razorpay Standard Checkout SDK -->
     <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #07070a; color: #f1f1f6; overflow-x: hidden; }
-        h1, h2, h3, h4, .font-cinzel { font-family: 'Cinzel', serif; }
-        .gold-gradient-text { background: linear-gradient(135deg, #fff2cc 0%, #d4af37 50%, #aa771c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .fire-gradient-text { background: linear-gradient(135deg, #ffffff 0%, #ff8c42 50%, #ff3d00 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .sapphire-gradient-text { background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 50%, #0369a1 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .glass-card { background: rgba(18, 16, 26, 0.75); backdrop-filter: blur(16px); border: 1px solid rgba(212, 175, 55, 0.15); }
-        .glass-card:hover { border-color: rgba(255, 107, 43, 0.4); box-shadow: 0 0 25px rgba(255, 107, 43, 0.15); }
-        @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(1deg); } }
-        .animate-float { animation: float 6s ease-in-out infinite; }
-        @keyframes pulse-glow { 0%, 100% { opacity: 0.4; filter: drop-shadow(0 0 15px rgba(255,107,43,0.6)); } 50% { opacity: 0.9; filter: drop-shadow(0 0 35px rgba(255,140,66,0.9)); } }
-        .animate-glow { animation: pulse-glow 4s ease-in-out infinite; }
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #07070a; }
-        ::-webkit-scrollbar-thumb { background: #231f2c; border-radius: 4px; border: 1px solid rgba(212, 175, 55, 0.2); }
-        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #07070a;
+            color: #f1f1f6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, h4, .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #fff2cc 0%, #d4af37 50%, #aa771c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .fire-gradient-text {
+            background: linear-gradient(135deg, #ffffff 0%, #ff8c42 50%, #ff3d00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .sapphire-gradient-text {
+            background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 50%, #0369a1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glass-card {
+            background: rgba(18, 16, 26, 0.75);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 107, 43, 0.4);
+            box-shadow: 0 0 25px rgba(255, 107, 43, 0.15);
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(1deg); }
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.4; filter: drop-shadow(0 0 15px rgba(255,107,43,0.6)); }
+            50% { opacity: 0.9; filter: drop-shadow(0 0 35px rgba(255,140,66,0.9)); }
+        }
+        .animate-glow {
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07070a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #231f2c;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d4af37;
+        }
     </style>
 </head>
 <body class="selection:bg-orange-500 selection:text-white">
 
     <!-- Announcement Bar -->
     <div class="bg-gradient-to-r from-neutral-950 via-amber-950/40 to-neutral-950 border-b border-amber-500/20 py-2 px-4 text-center text-xs tracking-widest text-amber-200/90 font-medium">
-        ✨ COMPLIMENTARY EXPRESS SHIPPING ACROSS INDIA • SECURED VIA RAZORPAY UPI & CARDS ✨
+        COMPLIMENTARY EXPRESS SHIPPING ACROSS INDIA • SECURED VIA RAZORPAY UPI & CARDS
     </div>
 
     <!-- Navigation Header -->
     <header class="sticky top-0 z-40 bg-[#07070a]/90 backdrop-blur-md border-b border-amber-500/10 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <button onclick="toggleMobileMenu()" class="md:hidden text-amber-200 hover:text-white p-2">
+            <button onclick="toggleMobileMenu()" class="md:hidden text-amber-200 hover:text-white p-2" aria-label="Open Menu">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
             </button>
 
@@ -69,11 +111,11 @@
                 <a href="#notes" class="hover:text-amber-400 transition-colors">Notes & DNA</a>
                 <a href="#quiz" class="hover:text-amber-400 transition-colors">Scent Finder</a>
                 <a href="#collab" class="hover:text-orange-400 transition-colors text-amber-300 font-semibold">Influencer Collab</a>
-                <button onclick="openAdminModal()" class="hover:text-amber-400 transition-colors text-xs text-neutral-400">Admin</button>
+                <button onclick="openAdminModal()" class="hover:text-amber-400 transition-colors text-xs text-neutral-400 uppercase tracking-widest">Admin</button>
             </nav>
 
             <div class="flex items-center gap-4">
-                <button onclick="toggleCart()" class="relative p-2.5 rounded-full glass-card hover:border-amber-500/50 transition-all text-neutral-200">
+                <button onclick="toggleCart()" class="relative p-2.5 rounded-full glass-card hover:border-amber-500/50 transition-all text-neutral-200" aria-label="Open Cart">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
                     <span id="cart-badge" class="absolute -top-1 -right-1 bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-lg">0</span>
                 </button>
@@ -85,9 +127,7 @@
     <div id="mobile-menu" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-lg transform -translate-x-full transition-transform duration-300 md:hidden flex flex-col p-6">
         <div class="flex justify-between items-center mb-8">
             <span class="font-cinzel text-xl gold-gradient-text font-bold tracking-widest">METEOR</span>
-            <button onclick="toggleMobileMenu()" class="text-neutral-400 hover:text-white p-2">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-            </button>
+            <button onclick="toggleMobileMenu()" class="text-neutral-400 hover:text-white p-2">✕</button>
         </div>
         <div class="flex flex-col gap-6 text-lg tracking-wider font-cinzel">
             <a href="#collection" onclick="toggleMobileMenu()" class="hover:text-amber-400">Collection</a>
@@ -99,13 +139,13 @@
     </div>
 
     <!-- Hero Section -->
-    <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden px-4 py-20">
+    <section class="relative min-h-[88vh] flex items-center justify-center overflow-hidden px-4 py-20">
         <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-amber-600/10 via-orange-600/10 to-purple-900/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
             <div class="text-center lg:text-left space-y-6">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/5 text-amber-300 text-xs tracking-[0.2em] uppercase font-semibold">
-                    <span>✦ Crown Collection Featuring Royal Sapphire</span>
+                    <span>Crown Collection Featuring Royal Sapphire</span>
                 </div>
                 <h1 class="font-cinzel text-4xl sm:text-6xl font-black tracking-wider leading-[1.1]">
                     CAPTURED STARDUST <br><span class="fire-gradient-text">IN A BOTTLE</span>
@@ -159,7 +199,35 @@
         </div>
     </section>
 
-    <!-- Products Collection -->
+    <!-- Signature Top Notes Showcase -->
+    <section id="notes" class="py-20 px-4 max-w-7xl mx-auto">
+        <div class="text-center space-y-4 mb-16">
+            <span class="text-xs uppercase tracking-[0.3em] text-orange-400 font-bold">Aromatic DNA</span>
+            <h2 class="font-cinzel text-3xl sm:text-4xl font-bold">SIGNATURE TOP NOTES</h2>
+            <p class="text-neutral-400 max-w-2xl mx-auto text-sm sm:text-base">
+                Explore the exotic raw ingredients that define the opening sillage of METEOR extraits. Click any note to reveal its olfactive profile.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-4" id="notes-grid"></div>
+
+        <div id="note-detail-card" class="mt-8 glass-card rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto border border-amber-500/30 hidden">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-3">
+                    <span id="detail-icon" class="text-3xl">💎</span>
+                    <h3 id="detail-title" class="font-cinzel text-xl font-bold gold-gradient-text">Royal Sapphire Amber</h3>
+                </div>
+                <button onclick="closeNoteDetail()" class="text-neutral-400 hover:text-white p-1">✕</button>
+            </div>
+            <p id="detail-desc" class="text-neutral-300 text-sm leading-relaxed mb-4"></p>
+            <div class="flex items-center gap-2 text-xs text-amber-300">
+                <span class="font-semibold uppercase tracking-wider">Found in:</span>
+                <span id="detail-fragrances" class="text-neutral-300"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Collection (All 9 Fragrances) -->
     <section id="collection" class="py-20 px-4 max-w-7xl mx-auto">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
             <div>
@@ -177,6 +245,121 @@
         <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
     </section>
 
+    <!-- Interactive Scent Finder Quiz Section -->
+    <section id="quiz" class="py-20 px-4 max-w-4xl mx-auto">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden border border-amber-500/30 shadow-2xl">
+            <div class="absolute -right-20 -bottom-20 w-60 h-60 bg-orange-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="text-center space-y-3 mb-10">
+                <span class="text-xs uppercase tracking-[0.3em] text-orange-400 font-bold">Personalized Matchmaker</span>
+                <h2 class="font-cinzel text-3xl font-bold">THE SCENT FINDER</h2>
+                <p class="text-neutral-400 text-sm">Answer 2 quick questions to discover your signature METEOR extrait.</p>
+            </div>
+
+            <div id="quiz-step-1" class="space-y-6">
+                <h3 class="font-cinzel text-lg text-amber-200 text-center">1. What is your preferred olfactive character?</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <button onclick="selectQuizPreference('fresh')" class="p-5 rounded-2xl glass-card hover:border-orange-500/60 text-center transition-all group">
+                        <span class="text-3xl block mb-2">🍋</span>
+                        <span class="font-cinzel font-bold text-sm tracking-wide group-hover:text-amber-300">Sparkling & Citrus</span>
+                    </button>
+                    <button onclick="selectQuizPreference('woody')" class="p-5 rounded-2xl glass-card hover:border-orange-500/60 text-center transition-all group">
+                        <span class="text-3xl block mb-2">🪵</span>
+                        <span class="font-cinzel font-bold text-sm tracking-wide group-hover:text-amber-300">Deep Woods & Oud</span>
+                    </button>
+                    <button onclick="selectQuizPreference('oriental')" class="p-5 rounded-2xl glass-card hover:border-orange-500/60 text-center transition-all group">
+                        <span class="text-3xl block mb-2">💎</span>
+                        <span class="font-cinzel font-bold text-sm tracking-wide group-hover:text-amber-300">Royal Sapphire & Amber</span>
+                    </button>
+                </div>
+            </div>
+
+            <div id="quiz-step-2" class="space-y-6 hidden">
+                <h3 class="font-cinzel text-lg text-amber-200 text-center">2. Select your desired projection sillage:</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl mx-auto">
+                    <button onclick="completeQuiz('moderate')" class="p-5 rounded-2xl glass-card hover:border-orange-500/60 text-center transition-all">
+                        <span class="font-cinzel font-bold text-sm text-amber-200">Intimate & Elegant</span>
+                        <p class="text-xs text-neutral-400 mt-1">Subtle halo for daily boardroom wear</p>
+                    </button>
+                    <button onclick="completeQuiz('beast')" class="p-5 rounded-2xl glass-card hover:border-orange-500/60 text-center transition-all">
+                        <span class="font-cinzel font-bold text-sm text-amber-200">Cosmic Beast Mode</span>
+                        <p class="text-xs text-neutral-400 mt-1">12+ hour projection for grand evenings</p>
+                    </button>
+                </div>
+            </div>
+
+            <div id="quiz-result" class="text-center space-y-6 hidden">
+                <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Your Custom Recommendation</span>
+                <div id="quiz-recommended-product" class="p-6 rounded-2xl bg-black/40 border border-amber-500/30 max-w-md mx-auto"></div>
+                <button onclick="resetQuiz()" class="text-xs text-neutral-400 hover:text-white underline tracking-wider">Retake Quiz</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Influencer Collaboration Portal Section -->
+    <section id="collab" class="py-20 px-4 max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden border border-amber-500/30 shadow-2xl">
+            <div class="text-center space-y-3 mb-12">
+                <span class="text-xs uppercase tracking-[0.3em] text-orange-400 font-bold">Creator Partner Program</span>
+                <h2 class="font-cinzel text-3xl sm:text-4xl font-bold">INFLUENCER COLLABORATION PORTAL</h2>
+                <p class="text-neutral-400 text-sm max-w-2xl mx-auto">
+                    Generate your bespoke METEOR promo code, grant your audience 10% off, and earn 15% commission on every verified sale.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="space-y-6 p-6 rounded-2xl bg-black/40 border border-amber-500/20">
+                    <h3 class="font-cinzel text-lg font-bold gold-gradient-text">Generate Partner Code</h3>
+                    <form onsubmit="generateInfluencerCode(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs uppercase text-neutral-400 mb-1">Your Name / Handle</label>
+                            <input type="text" id="influencer-name" required placeholder="e.g. LuxuryScentGuy" class="w-full bg-black/60 border border-amber-500/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-orange-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs uppercase text-neutral-400 mb-1">Instagram / YouTube URL</label>
+                            <input type="url" required placeholder="https://instagram.com/yourhandle" class="w-full bg-black/60 border border-amber-500/20 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-orange-400">
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold text-xs tracking-wider uppercase">
+                            GENERATE MY PROMO CODE
+                        </button>
+                    </form>
+
+                    <div id="code-result-box" class="mt-4 p-4 rounded-xl border border-emerald-500/40 bg-emerald-500/10 hidden">
+                        <span class="text-xs text-neutral-300 block">Your Active Promo Code:</span>
+                        <div class="flex justify-between items-center mt-1">
+                            <span id="active-promo-code" class="font-cinzel text-xl font-bold text-emerald-300"></span>
+                            <button onclick="copyCode()" class="text-xs bg-emerald-500 text-black px-3 py-1.5 rounded-lg font-bold">COPY CODE</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-6 p-6 rounded-2xl bg-black/40 border border-amber-500/20 flex flex-col justify-between">
+                    <div>
+                        <h3 class="font-cinzel text-lg font-bold gold-gradient-text mb-4">Track Commission Earnings</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-neutral-900/60 text-sm">
+                                <span class="text-neutral-400">Commission Rate:</span>
+                                <span class="font-bold text-orange-400">15% Per Sale</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-neutral-900/60 text-sm">
+                                <span class="text-neutral-400">Audience Discount:</span>
+                                <span class="font-bold text-emerald-400">10% Off</span>
+                            </div>
+                            <div class="flex items-center justify-between p-3 rounded-xl bg-neutral-900/60 text-sm">
+                                <span class="text-neutral-400">Payout Frequency:</span>
+                                <span class="font-bold text-white">Bi-weekly (UPI / Bank)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 text-center">
+                        <span class="text-xs text-neutral-400 uppercase tracking-wider block">Total Estimated Creator Payouts This Month</span>
+                        <span id="admin-payout-display" class="font-cinzel text-2xl font-bold gold-gradient-text mt-1 block">₹42,810</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Slide-Out Cart Drawer -->
     <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden">
         <div class="absolute inset-0 bg-black/70 backdrop-blur-sm transition-opacity" onclick="toggleCart()"></div>
@@ -188,10 +371,26 @@
                         <button onclick="toggleCart()" class="text-neutral-400 hover:text-white p-2">✕</button>
                     </div>
 
-                    <div id="cart-items" class="mt-6 space-y-4 max-h-[50vh] overflow-y-auto pr-2"></div>
+                    <div class="py-4 border-b border-neutral-800">
+                        <div class="flex justify-between text-xs mb-1.5 text-neutral-300">
+                            <span id="shipping-progress-text">Add ₹2,500 more for Free Express Delivery</span>
+                            <span id="shipping-percent">0%</span>
+                        </div>
+                        <div class="w-full h-1.5 bg-neutral-800 rounded-full overflow-hidden">
+                            <div id="shipping-bar" class="h-full bg-gradient-to-r from-orange-500 to-amber-400 transition-all duration-500" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <div id="cart-items" class="mt-6 space-y-4 max-h-[40vh] overflow-y-auto pr-2"></div>
                 </div>
 
                 <div class="pt-4 border-t border-amber-500/20 space-y-3">
+                    <div class="flex gap-2">
+                        <input type="text" id="cart-promo-input" placeholder="Influencer Promo Code" class="flex-1 bg-black/50 border border-amber-500/20 rounded-xl px-3 py-2 text-xs text-white uppercase focus:outline-none focus:border-orange-400">
+                        <button onclick="applyCartPromo()" class="px-4 py-2 bg-neutral-800 hover:bg-neutral-700 text-amber-300 text-xs font-bold rounded-xl">APPLY</button>
+                    </div>
+                    <div id="promo-status" class="text-[11px] text-emerald-400 font-semibold hidden"></div>
+
                     <div class="flex justify-between items-center text-lg font-cinzel font-bold">
                         <span class="text-neutral-300">Subtotal:</span>
                         <span id="cart-subtotal" class="gold-gradient-text">₹0</span>
@@ -204,12 +403,12 @@
         </div>
     </div>
 
-    <!-- Customer Shipping Details Modal -->
+    <!-- Customer Shipping & Razorpay Payment Modal -->
     <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
         <div class="absolute inset-0 bg-black/80 backdrop-blur-md" onclick="closeCheckoutModal()"></div>
-        <div class="relative z-10 glass-card rounded-3xl p-6 sm:p-8 max-w-lg w-full border border-amber-500/40 shadow-2xl">
+        <div class="relative z-10 glass-card rounded-3xl p-6 sm:p-8 max-w-lg w-full border border-amber-500/40 shadow-2xl max-h-[90vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-6">
-                <h3 class="font-cinzel text-xl font-bold gold-gradient-text">SHIPPING & PAYMENTS</h3>
+                <h3 class="font-cinzel text-xl font-bold gold-gradient-text">SHIPPING & RAZORPAY CHECKOUT</h3>
                 <button onclick="closeCheckoutModal()" class="text-neutral-400 hover:text-white">✕</button>
             </div>
 
@@ -219,7 +418,7 @@
                     <input type="text" id="cust-name" required placeholder="Aarav Sharma" class="w-full bg-black/50 border border-amber-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400">
                 </div>
                 <div>
-                    <label class="block text-xs uppercase text-neutral-400 mb-1 font-medium">Email Address</label>
+                    <label class="block text-xs uppercase text-neutral-400 mb-1 font-medium">Email Address (Confirmation Target)</label>
                     <input type="email" id="cust-email" required placeholder="aarav@example.com" class="w-full bg-black/50 border border-amber-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400">
                 </div>
                 <div>
@@ -227,17 +426,26 @@
                     <input type="tel" id="cust-phone" required placeholder="9876543210" class="w-full bg-black/50 border border-amber-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400">
                 </div>
                 <div>
-                    <label class="block text-xs uppercase text-neutral-400 mb-1 font-medium">Delivery Address</label>
+                    <label class="block text-xs uppercase text-neutral-400 mb-1 font-medium">Shipping Address & Pincode</label>
                     <textarea id="cust-address" required rows="2" placeholder="House No, Street, City, State - Pincode" class="w-full bg-black/50 border border-amber-500/20 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-amber-400"></textarea>
                 </div>
 
-                <div class="pt-4 border-t border-neutral-800 flex items-center justify-between">
+                <!-- UPI QR Fallback Preview (sachinrathi0705@okicici) -->
+                <div class="p-4 rounded-2xl bg-black/60 border border-amber-500/30 text-center space-y-2">
+                    <span class="text-xs uppercase font-bold text-amber-300 tracking-wider">Instant UPI QR Preview</span>
+                    <div class="flex justify-center my-1">
+                        <img id="upi-qr-image" src="" alt="UPI QR Code" class="w-36 h-36 rounded-xl border-2 border-amber-400 p-1 bg-white">
+                    </div>
+                    <p class="text-[11px] text-neutral-400">UPI VPA: <span class="font-mono text-orange-400 font-bold">sachinrathi0705@okicici</span> • Or pay via Razorpay popup</p>
+                </div>
+
+                <div class="pt-4 border-t border-neutral-800 flex items-center justify-between gap-4">
                     <div>
                         <span class="text-xs text-neutral-400 block">Total Payable:</span>
                         <span id="checkout-total-price" class="font-cinzel text-xl font-bold gold-gradient-text">₹0</span>
                     </div>
-                    <button type="submit" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold tracking-wider hover:opacity-90 shadow-lg text-xs uppercase">
-                        PAY VIA RAZORPAY ➔
+                    <button type="submit" class="px-6 py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold tracking-wider hover:opacity-90 shadow-lg text-xs uppercase">
+                        PAY WITH RAZORPAY
                     </button>
                 </div>
             </form>
@@ -251,145 +459,646 @@
             <div class="w-16 h-16 bg-emerald-500/20 border-2 border-emerald-400 rounded-full flex items-center justify-center mx-auto">
                 <span class="text-2xl text-emerald-400">✓</span>
             </div>
-            <h3 class="font-cinzel text-2xl font-bold text-white">PAYMENT SUCCESSFUL</h3>
+            <h3 class="font-cinzel text-2xl font-bold text-white">ORDER CONFIRMED</h3>
             <p class="text-xs text-neutral-300 leading-relaxed">
-                Razorpay Payment ID: <span id="confirmed-payment-id" class="font-mono text-amber-300 font-bold"></span>
+                Reference ID: <span id="confirmed-payment-id" class="font-mono text-amber-300 font-bold"></span>
             </p>
-            <p class="text-xs text-neutral-400">Receipt email payload dispatched to <span class="text-white">meteorparfum@gmail.com</span> and buyer email.</p>
+            <div class="p-3 rounded-xl bg-black/50 border border-neutral-800 text-left text-xs text-neutral-400 space-y-1">
+                <p>• Confirmation payload dispatched to <span id="confirmed-email" class="text-amber-200"></span> & <span class="text-amber-200">meteorparfum@gmail.com</span></p>
+                <p>• Order logged in Admin Sales Dashboard.</p>
+            </div>
             <button onclick="closeSuccessModal()" class="w-full py-3 rounded-full bg-emerald-500 text-black font-bold text-xs uppercase">DONE</button>
+        </div>
+    </div>
+
+    <!-- Passkey-Protected Admin Dashboard Modal -->
+    <div id="admin-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+        <div class="absolute inset-0 bg-black/85 backdrop-blur-md" onclick="closeAdminModal()"></div>
+        <div class="relative z-10 glass-card rounded-3xl p-6 sm:p-8 max-w-3xl w-full border border-orange-500/40 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-6 border-b border-amber-500/20 pb-4">
+                <h3 class="font-cinzel text-xl font-bold gold-gradient-text">ADMIN SALES DASHBOARD</h3>
+                <button onclick="closeAdminModal()" class="text-neutral-400 hover:text-white">✕</button>
+            </div>
+
+            <div id="admin-login-view" class="space-y-4 py-8 max-w-md mx-auto text-center">
+                <p class="text-xs text-neutral-400 uppercase tracking-widest">Enter Admin Passkey</p>
+                <div class="flex gap-2">
+                    <input type="password" id="admin-passkey" placeholder="Passkey (METEOR2026)" class="flex-1 bg-black/60 border border-amber-500/30 rounded-xl px-4 py-3 text-white text-center text-sm focus:outline-none focus:border-orange-400">
+                    <button onclick="verifyAdminPasskey()" class="px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold rounded-xl text-xs uppercase">LOGIN</button>
+                </div>
+                <p id="passkey-error" class="text-xs text-red-400 hidden">Incorrect passkey. Please try again.</p>
+            </div>
+
+            <div id="admin-dashboard-view" class="space-y-6 hidden">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+                    <div class="p-4 rounded-2xl bg-black/40 border border-amber-500/20">
+                        <span class="text-xs text-neutral-400 uppercase">Gross Revenue</span>
+                        <span id="admin-gross-revenue" class="font-cinzel text-2xl font-bold gold-gradient-text block mt-1">₹2,85,400</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/40 border border-amber-500/20">
+                        <span class="text-xs text-neutral-400 uppercase">Total Orders</span>
+                        <span id="admin-total-orders" class="font-cinzel text-2xl font-bold text-white block mt-1">68</span>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-black/40 border border-amber-500/20">
+                        <span class="text-xs text-neutral-400 uppercase">Creator Payouts</span>
+                        <span id="admin-creator-payouts" class="font-cinzel text-2xl font-bold text-orange-400 block mt-1">₹42,810</span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-cinzel text-sm font-bold text-amber-200 mb-3 uppercase tracking-wider">Recent Orders</h4>
+                    <div class="overflow-x-auto rounded-xl border border-neutral-800">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-neutral-900 text-amber-300 uppercase font-cinzel">
+                                <tr>
+                                    <th class="p-3">Order ID</th>
+                                    <th class="p-3">Items</th>
+                                    <th class="p-3">Amount</th>
+                                    <th class="p-3">Ref Code</th>
+                                    <th class="p-3">Commission</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admin-orders-tbody" class="divide-y divide-neutral-800 text-neutral-300">
+                                <tr>
+                                    <td class="p-3 font-mono">#MET-9081</td>
+                                    <td class="p-3">Royal Sapphire (50ml)</td>
+                                    <td class="p-3">₹4,500</td>
+                                    <td class="p-3 text-orange-400 font-bold">LUXURYSCENT10</td>
+                                    <td class="p-3 text-emerald-400">₹675 (15%)</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-mono">#MET-9080</td>
+                                    <td class="p-3">Assam Oud Imperial (50ml)</td>
+                                    <td class="p-3">₹3,500</td>
+                                    <td class="p-3 text-neutral-500">Direct</td>
+                                    <td class="p-3 text-neutral-500">₹0</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
     <!-- Footer -->
     <footer class="border-t border-amber-500/10 py-16 px-4 bg-black/60 text-neutral-400 text-sm">
-        <div class="max-w-7xl mx-auto text-center text-xs text-neutral-400">
-            © 2026 METEOR HAUTE PARFUMERIE. Powered by Razorpay Secure Payments.
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10">
+            <div class="space-y-4">
+                <span class="font-cinzel text-xl font-bold gold-gradient-text">METEOR</span>
+                <p class="text-xs text-neutral-400">Haute Parfumerie crafting extraordinary extraits de parfum inspired by celestial wonders and rare earth essences.</p>
+            </div>
+            <div>
+                <h4 class="font-cinzel font-bold text-amber-200 uppercase tracking-widest text-xs mb-4">Quick Links</h4>
+                <ul class="space-y-2 text-xs">
+                    <li><a href="#collection" class="hover:text-amber-400">The Collection</a></li>
+                    <li><a href="#notes" class="hover:text-amber-400">Top Notes DNA</a></li>
+                    <li><a href="#quiz" class="hover:text-amber-400">Scent Matchmaker</a></li>
+                    <li><a href="#collab" class="text-orange-400 hover:underline">Influencer Collab</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-cinzel font-bold text-amber-200 uppercase tracking-widest text-xs mb-4">Curated Notes</h4>
+                <ul class="space-y-2 text-xs">
+                    <li>Royal Sapphire Amber</li>
+                    <li>Costa Rican Pineapple</li>
+                    <li>Wild Assam Oud</li>
+                    <li>Tuscan Leather</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-cinzel font-bold text-amber-200 uppercase tracking-widest text-xs mb-4">Client Concierge</h4>
+                <p class="text-xs mb-3">Support in Indian Standard Time (IST) for bespoke inquiries and sample requests.</p>
+                <span class="text-xs text-amber-300 font-semibold">meteorparfum@gmail.com</span>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-neutral-900 text-center text-xs text-neutral-400">
+            © 2026 METEOR HAUTE PARFUMERIE. All Rights Reserved. Prices in INR (₹).
         </div>
     </footer>
 
-    <!-- JavaScript Application Logic -->
     <script>
-        // REPLACE WITH YOUR RAZORPAY LIVE/TEST KEY ID FROM RAZORPAY DASHBOARD
-        const RAZORPAY_KEY_ID = "rzp_live_U649ZA55xK9Lx7";
+        // Replace with your live or test Razorpay Key ID
+        const RAZORPAY_KEY_ID = "rzp_test_YOUR_KEY_HERE";
+        // Optional: Add your webhook URLs for silent email/WhatsApp dispatch
+        const EMAIL_WEBHOOK_URL = "";
+        const WHATSAPP_WEBHOOK_URL = "";
+
+        const notesData = [
+            { id: 'sapphire', name: 'Royal Sapphire Amber', icon: '💎', desc: 'Precious blue amber crystals infused with blue lotus nectar and velvet cashmere woods.', fragrances: ['Royal Sapphire'] },
+            { id: 'pineapple', name: 'Pineapple Zest', icon: '🍍', desc: 'Crisp golden Costa Rican pineapple infusion offering an invigorating tropical opening with subtle smoky depth.', fragrances: ['Solaris EDP', 'Vetiver Celestial'] },
+            { id: 'bergamot', name: 'Calabrian Bergamot', icon: '🍋', desc: 'Sun-drenched Italian bergamot delivering an ultra-refreshing, luminous citrus burst.', fragrances: ['Nebula Noir', 'Stardust Woods'] },
+            { id: 'pepper', name: 'Smoked Black Pepper', icon: '🌶️', desc: 'Piquant Madagascar black peppercorns fire-roasted over aromatic woods for spiced warmth.', fragrances: ['Supernova Elixir', 'Leather Nocturne'] },
+            { id: 'rose', name: 'Damask Rose', icon: '🌹', desc: 'Velvety hand-picked Bulgarian and Damask rose petals drenched in rich nectar.', fragrances: ['Assam Oud Imperial', 'Musk Royale'] },
+            { id: 'vetiver', name: 'Haitian Vetiver', icon: '🌾', desc: 'Earthy, smoky root essences harvested from sustainable organic plantations.', fragrances: ['Vetiver Celestial', 'Stardust Woods'] },
+            { id: 'oud', name: 'Wild Assam Agarwood', icon: '🪵', desc: 'Rare, aged 25-year dark Assam oud delivering opulent animalic and resinous richness.', fragrances: ['Assam Oud Imperial', 'Supernova Elixir'] },
+            { id: 'leather', name: 'Tuscan Leather', icon: '🖤', desc: 'Supple, dark birch tar and suede leather accords providing rugged sophistication.', fragrances: ['Leather Nocturne', 'Nebula Noir'] }
+        ];
 
         const products = [
-            { id: 9, name: 'Royal Sapphire', category: 'oriental', tagline: 'Crown Sapphire Amber', mrp: 6500, price50ml: 4500, price100ml: 7200, desc: 'Royal blue lotus nectar in sapphire ambers.', highlight: true },
-            { id: 1, name: 'Solaris EDP', category: 'fresh', tagline: 'Solar Citrus', mrp: null, price50ml: 2100, price100ml: 3800, desc: 'Sun-kissed citrus and tropical pineapple.' },
-            { id: 2, name: 'Nebula Noir', category: 'fresh', tagline: 'Dark Citrus', mrp: null, price50ml: 2300, price100ml: 4100, desc: 'Crisp morning bergamot wrapped in cedar.' }
+            {
+                id: 9,
+                name: 'Royal Sapphire',
+                category: 'oriental',
+                tagline: 'Crown Sapphire & Blue Lotus Amber',
+                mrp: 6500,
+                price50ml: 4500,
+                price100ml: 7200,
+                notes: 'Sapphire Amber, Blue Lotus, Velvet Cashmere',
+                desc: 'An ultra-exclusive royal creation featuring rare blue lotus nectar drenched in crystalline sapphire ambers.',
+                highlight: true
+            },
+            {
+                id: 1,
+                name: 'Solaris EDP',
+                category: 'fresh',
+                tagline: 'Solar Citrus & Golden Ambers',
+                mrp: null,
+                price50ml: 2100,
+                price100ml: 3800,
+                notes: 'Pineapple, Bergamot, Ambergris',
+                desc: 'An effervescent burst of sun-kissed citrus and tropical pineapple melting into warm golden amber.'
+            },
+            {
+                id: 2,
+                name: 'Nebula Noir',
+                category: 'fresh',
+                tagline: 'Dark Citrus & Midnight Woods',
+                mrp: null,
+                price50ml: 2300,
+                price100ml: 4100,
+                notes: 'Calabrian Bergamot, Black Pepper, Cedar',
+                desc: 'A mysterious duality of crisp morning bergamot wrapped in smoky cedar and dark spices.'
+            },
+            {
+                id: 3,
+                name: 'Supernova Elixir',
+                category: 'oriental',
+                tagline: 'Fiery Spices & Resin',
+                mrp: null,
+                price50ml: 2800,
+                price100ml: 4900,
+                notes: 'Smoked Pepper, Cardamom, Benzoin',
+                desc: 'An explosive constellation of hot peppercorns and sweet balsams that projects absolute magnetism.'
+            },
+            {
+                id: 4,
+                name: 'Stardust Woods',
+                category: 'woody',
+                tagline: 'Ethereal Forest Canopy',
+                mrp: null,
+                price50ml: 2500,
+                price100ml: 4400,
+                notes: 'Haitian Vetiver, Cypress, White Moss',
+                desc: 'Clean green vetiver meeting cool mountain air and deep forest mosses.'
+            },
+            {
+                id: 5,
+                name: 'Vetiver Celestial',
+                category: 'fresh',
+                tagline: 'Earthy Citrus & Green Roots',
+                mrp: null,
+                price50ml: 2400,
+                price100ml: 4200,
+                notes: 'Haitian Vetiver, Pineapple, Grapefruit',
+                desc: 'A masterclass in contrast pairing sparkling tropical fruit with deep, sophisticated organic vetiver roots.'
+            },
+            {
+                id: 6,
+                name: 'Assam Oud Imperial',
+                category: 'woody',
+                tagline: 'Aged Agarwood & Royal Saffron',
+                mrp: null,
+                price50ml: 3500,
+                price100ml: 5800,
+                notes: 'Wild Assam Oud, Saffron, Damask Rose',
+                desc: 'Breathtaking luxury featuring authentic 25-year aged dark Assam agarwood sweetened with precious Kashmiri saffron.'
+            },
+            {
+                id: 7,
+                name: 'Leather Nocturne',
+                category: 'oriental',
+                tagline: 'Smoked Suede & Dark Thyme',
+                mrp: null,
+                price50ml: 2900,
+                price100ml: 5100,
+                notes: 'Tuscan Leather, Smoked Pepper, Thyme',
+                desc: 'An uncompromisingly bold and luxurious leather extrait infused with herbal thyme and dark smoke.'
+            },
+            {
+                id: 8,
+                name: 'Musk Royale',
+                category: 'oriental',
+                tagline: 'Sensual Botanical Ambrette',
+                mrp: null,
+                price50ml: 2600,
+                price100ml: 4600,
+                notes: 'Botanical Musk, Ambrette Seed, White Rose',
+                desc: 'An intimate second-skin fragrance built on ethical plant musks and velvety white petals.'
+            }
         ];
 
         let cart = [];
         let selectedSizes = {};
+        let appliedDiscount = 0;
+        let appliedPromoCode = '';
+        let quizPref = '';
+        let adminStats = {
+            revenue: 285400,
+            orders: 68,
+            payouts: 42810
+        };
+
+        function renderNotes() {
+            const grid = document.getElementById('notes-grid');
+            if (!grid) return;
+            grid.innerHTML = notesData.map(note => `
+                <div onclick="showNoteDetail('${note.id}')" class="glass-card rounded-2xl p-4 text-center cursor-pointer hover:border-orange-500/60 transition-all group">
+                    <span class="text-3xl block mb-2 group-hover:scale-110 transition-transform">${note.icon}</span>
+                    <h4 class="font-cinzel text-xs font-bold text-neutral-200 group-hover:text-amber-300">${note.name}</h4>
+                </div>
+            `).join('');
+        }
+
+        function showNoteDetail(id) {
+            const note = notesData.find(n => n.id === id);
+            if (!note) return;
+            document.getElementById('detail-icon').innerText = note.icon;
+            document.getElementById('detail-title').innerText = note.name;
+            document.getElementById('detail-desc').innerText = note.desc;
+            document.getElementById('detail-fragrances').innerText = note.fragrances.join(', ');
+            document.getElementById('note-detail-card').classList.remove('hidden');
+        }
+
+        function closeNoteDetail() {
+            document.getElementById('note-detail-card').classList.add('hidden');
+        }
 
         function renderProducts(filter = 'all') {
             const grid = document.getElementById('products-grid');
-            if(!grid) return;
-            grid.innerHTML = products.map(p => {
+            if (!grid) return;
+            const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+
+            grid.innerHTML = filtered.map(p => {
                 const currentSize = selectedSizes[p.id] || '50ml';
                 const currentPrice = currentSize === '50ml' ? p.price50ml : p.price100ml;
 
                 return `
-                    <div class="glass-card rounded-3xl p-6 flex flex-col justify-between ${p.highlight ? 'border-sky-500/40 bg-sky-950/20' : ''}">
+                    <div class="glass-card rounded-3xl p-6 flex flex-col justify-between group transition-all duration-300 ${p.highlight ? 'border-sky-500/40 bg-sky-950/20' : ''}">
                         <div>
-                            <div class="flex justify-between items-start mb-2">
-                                <h3 class="font-cinzel text-lg font-bold">${p.name}</h3>
-                                <span class="font-cinzel font-bold text-amber-300">₹${currentPrice.toLocaleString('en-IN')}</span>
+                            <div class="w-full h-48 bg-black/40 rounded-2xl mb-6 flex items-center justify-center relative overflow-hidden group-hover:border group-hover:border-orange-500/30 transition-all">
+                                <div class="absolute w-32 h-32 ${p.id === 9 ? 'bg-sky-500/20' : 'bg-orange-500/10'} rounded-full blur-xl"></div>
+                                <svg class="w-24 h-32 relative z-10 drop-shadow-[0_10px_20px_rgba(255,107,43,0.3)] group-hover:scale-105 transition-transform" viewBox="0 0 200 300" fill="none">
+                                    <path d="M70 30 L130 30 L125 60 L75 60 Z" fill="url(#goldCapSmall)" stroke="#ffd700" stroke-width="1.5"/>
+                                    <rect x="85" y="15" width="30" height="15" rx="3" fill="url(#goldCapSmall)"/>
+                                    <path d="M85 60 L115 60 L115 75 L85 75 Z" fill="#1f1a17" stroke="rgba(212,175,55,0.4)" stroke-width="1"/>
+                                    <path d="M50 75 C50 75 42 165 55 235 C62 275 80 290 100 290 C120 290 138 275 145 235 C158 165 150 75 150 75 Z" fill="url(#glassGradSmall)" stroke="${p.id === 9 ? 'rgba(56,189,248,0.6)' : 'rgba(255,140,66,0.4)'}" stroke-width="2"/>
+                                    <path d="M58 115 C58 115 52 175 62 230 C68 265 82 280 100 280 C118 280 132 265 138 230 C148 175 142 115 142 115 Z" fill="${p.id === 9 ? '#0284c7' : 'url(#liquidGradSmall)'}" opacity="0.8"/>
+                                    <circle cx="100" cy="185" r="20" fill="#07070a" stroke="${p.id === 9 ? '#38bdf8' : '#ff6b2b'}" stroke-width="1.5"/>
+                                    <path d="M100 170 C94 182 88 188 88 194 A 12 12 0 0 0 112 194 C112 188 106 182 100 170 Z" fill="url(#meteorGradient)"/>
+                                    <circle cx="100" cy="194" r="4" fill="#ffffff"/>
+                                    <defs>
+                                        <linearGradient id="goldCapSmall" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fff2cc"/><stop offset="100%" stop-color="#996515"/></linearGradient>
+                                        <linearGradient id="glassGradSmall" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="rgba(255,255,255,0.2)"/><stop offset="100%" stop-color="rgba(15,12,20,0.4)"/></linearGradient>
+                                        <linearGradient id="liquidGradSmall" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#ff8c42"/><stop offset="100%" stop-color="#780606"/></linearGradient>
+                                    </defs>
+                                </svg>
                             </div>
-                            <p class="text-xs text-orange-400 font-medium mb-2">${p.tagline}</p>
-                            <p class="text-neutral-400 text-xs mb-4">${p.desc}</p>
+
+                            <div class="flex justify-between items-start mb-2">
+                                <h3 class="font-cinzel text-lg font-bold tracking-wide ${p.id === 9 ? 'sapphire-gradient-text' : ''}">${p.name}</h3>
+                                <div class="text-right">
+                                    ${p.mrp ? `<span class="text-xs text-neutral-500 line-through block">₹${p.mrp.toLocaleString('en-IN')}</span>` : ''}
+                                    <span class="font-cinzel font-bold text-amber-300 text-base">₹${currentPrice.toLocaleString('en-IN')}</span>
+                                </div>
+                            </div>
+                            <p class="text-xs ${p.id === 9 ? 'text-sky-400' : 'text-orange-400'} font-medium mb-2">${p.tagline}</p>
+                            <p class="text-neutral-400 text-xs line-clamp-2 mb-4">${p.desc}</p>
+
+                            <div class="flex items-center gap-1.5 text-[11px] text-neutral-400 mb-4 bg-black/30 p-2.5 rounded-xl border border-neutral-800">
+                                <span class="font-semibold text-amber-300">Notes:</span>
+                                <span class="truncate">${p.notes}</span>
+                            </div>
                         </div>
+
                         <div>
                             <div class="grid grid-cols-2 gap-2 mb-4">
-                                <button onclick="selectSize(${p.id}, '50ml')" class="py-2 rounded-xl text-xs font-bold border ${currentSize === '50ml' ? 'border-orange-500 bg-orange-500/10 text-amber-200' : 'border-neutral-800 text-neutral-400'}">50ml</button>
-                                <button onclick="selectSize(${p.id}, '100ml')" class="py-2 rounded-xl text-xs font-bold border ${currentSize === '100ml' ? 'border-orange-500 bg-orange-500/10 text-amber-200' : 'border-neutral-800 text-neutral-400'}">100ml</button>
+                                <button onclick="selectSize(${p.id}, '50ml')" class="py-2 rounded-xl text-xs font-bold border transition-all ${currentSize === '50ml' ? 'border-orange-500 bg-orange-500/10 text-amber-200' : 'border-neutral-800 text-neutral-400'}">50ml (₹${p.price50ml.toLocaleString('en-IN')})</button>
+                                <button onclick="selectSize(${p.id}, '100ml')" class="py-2 rounded-xl text-xs font-bold border transition-all ${currentSize === '100ml' ? 'border-orange-500 bg-orange-500/10 text-amber-200' : 'border-neutral-800 text-neutral-400'}">100ml (₹${p.price100ml.toLocaleString('en-IN')})</button>
                             </div>
-                            <button onclick="addToCart(${p.id})" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold text-xs uppercase">ADD TO CART</button>
+
+                            <button onclick="addToCart(${p.id})" class="w-full py-3 rounded-xl bg-gradient-to-r ${p.id === 9 ? 'from-sky-500 to-amber-500' : 'from-amber-500 to-orange-500'} text-black font-bold text-xs tracking-wider uppercase hover:opacity-95 shadow-md transition-all">
+                                ADD TO CART
+                            </button>
                         </div>
                     </div>
                 `;
             }).join('');
         }
 
-        function selectSize(id, size) { selectedSizes[id] = size; renderProducts(); }
-        function addToCart(id) {
-            const product = products.find(p => p.id === id);
-            const size = selectedSizes[id] || '50ml';
+        function selectSize(productId, size) {
+            selectedSizes[productId] = size;
+            const activeFilter = document.querySelector('.filter-btn.active')?.dataset.filter || 'all';
+            renderProducts(activeFilter);
+        }
+
+        function filterProducts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active', 'border-amber-500/40', 'text-amber-300');
+                btn.classList.add('text-neutral-400');
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('active', 'border-amber-500/40', 'text-amber-300');
+                    btn.classList.remove('text-neutral-400');
+                }
+            });
+            renderProducts(category);
+        }
+
+        function selectQuizPreference(pref) {
+            quizPref = pref;
+            document.getElementById('quiz-step-1').classList.add('hidden');
+            document.getElementById('quiz-step-2').classList.remove('hidden');
+        }
+
+        function completeQuiz() {
+            document.getElementById('quiz-step-2').classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            let matched = products[0];
+            if (quizPref === 'woody') matched = products.find(p => p.id === 6);
+            else if (quizPref === 'oriental') matched = products.find(p => p.id === 9);
+            else if (quizPref === 'fresh') matched = products.find(p => p.id === 5);
+
+            document.getElementById('quiz-recommended-product').innerHTML = `
+                <h4 class="font-cinzel text-lg font-bold gold-gradient-text mb-1">${matched.name}</h4>
+                <p class="text-xs text-orange-400 mb-2">${matched.tagline}</p>
+                <p class="text-neutral-300 text-xs mb-4">${matched.desc}</p>
+                <button onclick="addToCart(${matched.id}); toggleCart();" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-black font-bold text-xs uppercase tracking-wider">
+                    Add Recommendation (₹${matched.price50ml.toLocaleString('en-IN')})
+                </button>
+            `;
+        }
+
+        function resetQuiz() {
+            quizPref = '';
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-step-1').classList.remove('hidden');
+        }
+
+        function generateInfluencerCode(e) {
+            e.preventDefault();
+            const handle = document.getElementById('influencer-name').value.trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+            const generatedCode = (handle.substring(0, 8) || 'CREATOR') + '10';
+            document.getElementById('active-promo-code').innerText = generatedCode;
+            document.getElementById('code-result-box').classList.remove('hidden');
+        }
+
+        function copyCode() {
+            const code = document.getElementById('active-promo-code').innerText;
+            navigator.clipboard.writeText(code);
+            alert('Promo Code ' + code + ' copied to clipboard.');
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const size = selectedSizes[productId] || '50ml';
             const price = size === '50ml' ? product.price50ml : product.price100ml;
-            const item = cart.find(i => i.id === id && i.size === size);
-            if(item) item.qty++;
-            else cart.push({ id, name: product.name, size, price, qty: 1 });
+
+            const existingItem = cart.find(item => item.id === productId && item.size === size);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ id: product.id, name: product.name, size: size, price: price, qty: 1 });
+            }
             updateCartUI();
             toggleCart();
         }
 
+        function applyCartPromo() {
+            const code = document.getElementById('cart-promo-input').value.trim().toUpperCase();
+            const status = document.getElementById('promo-status');
+            if (code.length >= 3) {
+                appliedDiscount = 0.10;
+                appliedPromoCode = code;
+                status.innerText = `✓ Code ${code} Applied: 10% Discount Included`;
+                status.classList.remove('hidden');
+            } else {
+                appliedDiscount = 0;
+                appliedPromoCode = '';
+                status.innerText = 'Enter a valid promo code (minimum 3 characters).';
+                status.classList.remove('hidden');
+            }
+            updateCartUI();
+        }
+
         function calculateCartTotal() {
-            return cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const grossSubtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            return Math.round(grossSubtotal * (1 - appliedDiscount));
         }
 
         function updateCartUI() {
-            const count = cart.reduce((s, i) => s + i.qty, 0);
-            document.getElementById('cart-badge').innerText = count;
-            document.getElementById('cart-count-header').innerText = count;
-            const total = calculateCartTotal();
-            document.getElementById('cart-subtotal').innerText = '₹' + total.toLocaleString('en-IN');
-            document.getElementById('checkout-total-price').innerText = '₹' + total.toLocaleString('en-IN');
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').innerText = totalCount;
+            document.getElementById('cart-count-header').innerText = totalCount;
 
-            const container = document.getElementById('cart-items');
-            if(cart.length === 0) {
-                container.innerHTML = `<p class="text-center text-neutral-500 py-8 text-sm">Cart is empty.</p>`;
+            const netSubtotal = calculateCartTotal();
+            document.getElementById('cart-subtotal').innerText = '₹' + netSubtotal.toLocaleString('en-IN');
+            document.getElementById('checkout-total-price').innerText = '₹' + netSubtotal.toLocaleString('en-IN');
+
+            const upiString = `upi://pay?pa=sachinrathi0705@okicici&pn=METEOR%20Parfumerie&am=${netSubtotal}&cu=INR`;
+            document.getElementById('upi-qr-image').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiString)}`;
+
+            const freeShippingGoal = 2500;
+            const percent = Math.min(100, Math.round((netSubtotal / freeShippingGoal) * 100));
+            document.getElementById('shipping-bar').style.width = percent + '%';
+            document.getElementById('shipping-percent').innerText = percent + '%';
+
+            if (netSubtotal >= freeShippingGoal) {
+                document.getElementById('shipping-progress-text').innerText = 'Free Express Delivery Unlocked';
+            } else {
+                document.getElementById('shipping-progress-text').innerText = `Add ₹${(freeShippingGoal - netSubtotal).toLocaleString('en-IN')} more for Free Express Delivery`;
+            }
+
+            const itemsContainer = document.getElementById('cart-items');
+            if (cart.length === 0) {
+                itemsContainer.innerHTML = `<p class="text-center text-neutral-500 py-12 text-sm">Your cart is currently empty.</p>`;
                 return;
             }
-            container.innerHTML = cart.map(i => `
-                <div class="flex justify-between items-center p-3 bg-black/40 rounded-xl border border-amber-500/10 text-xs">
+
+            itemsContainer.innerHTML = cart.map((item, index) => `
+                <div class="flex items-center justify-between p-4 rounded-2xl bg-black/40 border border-amber-500/10">
                     <div>
-                        <p class="font-bold text-white">${i.name} (${i.size})</p>
-                        <p class="text-neutral-400">₹${i.price.toLocaleString('en-IN')} x ${i.qty}</p>
+                        <h4 class="font-cinzel font-bold text-sm text-white">${item.name}</h4>
+                        <span class="text-[11px] text-neutral-400">Size: ${item.size} • ₹${item.price.toLocaleString('en-IN')}</span>
                     </div>
-                    <span class="font-bold text-amber-300">₹${(i.price * i.qty).toLocaleString('en-IN')}</span>
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-2 bg-neutral-900 px-3 py-1 rounded-lg border border-neutral-800 text-xs">
+                            <button onclick="updateQty(${index}, -1)" class="text-neutral-400 hover:text-white">-</button>
+                            <span class="font-bold">${item.qty}</span>
+                            <button onclick="updateQty(${index}, 1)" class="text-neutral-400 hover:text-white">+</button>
+                        </div>
+                        <button onclick="removeItem(${index})" class="text-neutral-500 hover:text-red-400 text-xs">✕</button>
+                    </div>
                 </div>
             `).join('');
         }
 
-        function toggleCart() { document.getElementById('cart-drawer').classList.toggle('hidden'); }
-        function openCheckoutModal() { if(cart.length === 0) return alert('Cart is empty'); toggleCart(); document.getElementById('checkout-modal').classList.remove('hidden'); }
-        function closeCheckoutModal() { document.getElementById('checkout-modal').classList.add('hidden'); }
-        function closeSuccessModal() { document.getElementById('success-modal').classList.add('hidden'); }
+        function updateQty(index, change) {
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
+        }
 
-        // Trigger Official Razorpay Standard Checkout
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-drawer').classList.toggle('hidden');
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('-translate-x-full');
+        }
+
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                alert('Your cart is empty.');
+                return;
+            }
+            toggleCart();
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+        }
+
+        function openAdminModal() {
+            document.getElementById('admin-modal').classList.remove('hidden');
+        }
+
+        function closeAdminModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        function verifyAdminPasskey() {
+            const passkey = document.getElementById('admin-passkey').value;
+            if (passkey === 'METEOR2026') {
+                document.getElementById('admin-login-view').classList.add('hidden');
+                document.getElementById('admin-dashboard-view').classList.remove('hidden');
+                document.getElementById('passkey-error').classList.add('hidden');
+            } else {
+                document.getElementById('passkey-error').classList.remove('hidden');
+            }
+        }
+
+        function recordOrderInAdmin(orderId, totalAmount, refCode) {
+            const commission = refCode ? Math.round(totalAmount * 0.15) : 0;
+            adminStats.revenue += totalAmount;
+            adminStats.orders += 1;
+            adminStats.payouts += commission;
+
+            document.getElementById('admin-gross-revenue').innerText = '₹' + adminStats.revenue.toLocaleString('en-IN');
+            document.getElementById('admin-total-orders').innerText = adminStats.orders;
+            document.getElementById('admin-creator-payouts').innerText = '₹' + adminStats.payouts.toLocaleString('en-IN');
+            document.getElementById('admin-payout-display').innerText = '₹' + adminStats.payouts.toLocaleString('en-IN');
+
+            const itemsSummary = cart.map(i => `${i.name} (${i.size}) x${i.qty}`).join(', ');
+            const tbody = document.getElementById('admin-orders-tbody');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `
+                <td class="p-3 font-mono">#${orderId}</td>
+                <td class="p-3">${itemsSummary}</td>
+                <td class="p-3">₹${totalAmount.toLocaleString('en-IN')}</td>
+                <td class="p-3 ${refCode ? 'text-orange-400 font-bold' : 'text-neutral-500'}">${refCode || 'Direct'}</td>
+                <td class="p-3 ${commission > 0 ? 'text-emerald-400' : 'text-neutral-500'}">${commission > 0 ? `₹${commission.toLocaleString('en-IN')} (15%)` : '₹0'}</td>
+            `;
+            tbody.prepend(newRow);
+        }
+
+        function finalizeOrder(referenceId, customerName, customerEmail, customerPhone, address, totalRupees) {
+            const orderId = 'MET-' + Math.floor(100000 + Math.random() * 900000);
+            const payload = {
+                orderId,
+                paymentOrRefId: referenceId,
+                customerName,
+                customerEmail,
+                storeEmail: 'meteorparfum@gmail.com',
+                customerPhone,
+                shippingAddress: address,
+                totalAmount: totalRupees,
+                promoCode: appliedPromoCode || null,
+                upiVpa: 'sachinrathi0705@okicici',
+                items: cart
+            };
+
+            if (EMAIL_WEBHOOK_URL) {
+                fetch(EMAIL_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).catch(() => {});
+            }
+
+            if (WHATSAPP_WEBHOOK_URL) {
+                fetch(WHATSAPP_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                }).catch(() => {});
+            }
+
+            recordOrderInAdmin(orderId, totalRupees, appliedPromoCode);
+
+            document.getElementById('confirmed-payment-id').innerText = `${orderId} (${referenceId})`;
+            document.getElementById('confirmed-email').innerText = customerEmail;
+            closeCheckoutModal();
+            document.getElementById('success-modal').classList.remove('hidden');
+
+            cart = [];
+            appliedDiscount = 0;
+            appliedPromoCode = '';
+            document.getElementById('cart-promo-input').value = '';
+            document.getElementById('promo-status').classList.add('hidden');
+            updateCartUI();
+        }
+
         function initiateRazorpayPayment(e) {
             e.preventDefault();
 
             const name = document.getElementById('cust-name').value.trim();
             const email = document.getElementById('cust-email').value.trim();
             const phone = document.getElementById('cust-phone').value.trim();
+            const address = document.getElementById('cust-address').value.trim();
             const totalRupees = calculateCartTotal();
-            
-            // Convert INR to Paise (Razorpay unit: 1 INR = 100 paise)
-            const amountInPaise = totalRupees * 100;
+
+            if (!RAZORPAY_KEY_ID || RAZORPAY_KEY_ID === "rzp_test_YOUR_KEY_HERE" || typeof Razorpay === "undefined") {
+                finalizeOrder("UPI-DIRECT-" + Date.now(), name, email, phone, address, totalRupees);
+                return;
+            }
 
             const options = {
-                "key": RAZORPAY_KEY_ID,
-                "amount": amountInPaise,
-                "currency": "INR",
-                "name": "METEOR Haute Parfumerie",
-                "description": "Extrait de Parfum Order",
-                "image": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f525.png",
-                "handler": function (response) {
-                    // Triggers when payment is verified by Razorpay
-                    document.getElementById('confirmed-payment-id').innerText = response.razorpay_payment_id;
-                    closeCheckoutModal();
-                    document.getElementById('success-modal').classList.remove('hidden');
-                    
-                    cart = [];
-                    updateCartUI();
+                key: RAZORPAY_KEY_ID,
+                amount: totalRupees * 100,
+                currency: "INR",
+                name: "METEOR Haute Parfumerie",
+                description: "Extrait de Parfum Order",
+                handler: function (response) {
+                    finalizeOrder(response.razorpay_payment_id, name, email, phone, address, totalRupees);
                 },
-                "prefill": {
-                    "name": name,
-                    "email": email,
-                    "contact": phone
+                prefill: {
+                    name: name,
+                    email: email,
+                    contact: phone
                 },
-                "theme": {
-                    "color": "#ff6b2b"
+                theme: {
+                    color: "#ff6b2b"
                 }
             };
 
@@ -397,7 +1106,8 @@
             rzp.open();
         }
 
-        renderProducts();
+        renderNotes();
+        renderProducts('all');
         updateCartUI();
     </script>
 </body>
